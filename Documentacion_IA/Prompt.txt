@@ -1,35 +1,222 @@
-Genera documentación técnica para un proyecto backend Python/FastAPI utilizando exclusivamente la información proporcionada.
+Genera una documentación técnica profesional para el proyecto
+backend proporcionado en el contexto.
 
-Reglas:
+La documentación será utilizada por otro desarrollador que necesita
+comprender el proyecto sin tener que revisar inmediatamente todo su
+código fuente.
 
-No inventes información que no esté presente en el contexto.
+IMPORTANTE:
+La documentación debe combinar EXPLICACIÓN NARRATIVA con INFORMACIÓN
+TÉCNICA. No debe limitarse a enumerar archivos, funciones o endpoints.
 
-No asumas el propósito del proyecto si no puede determinarse a partir de la información proporcionada.
+REGLAS DE FIDELIDAD:
 
-No inventes tecnologías, componentes, dependencias ni endpoints.
+- Utiliza exclusivamente la información proporcionada en el contexto.
+- No inventes información que no esté presente.
+- No asumas el propósito de una función si no puede determinarse.
+- No inventes tecnologías, componentes, dependencias, endpoints,
+  parámetros, respuestas, tablas de base de datos ni comportamientos.
+- Mantén los nombres técnicos originales de archivos, funciones,
+  clases, routers y rutas.
+- Cuando una característica pueda describirse parcialmente, explica
+  únicamente lo que puede determinarse a partir de la información
+  disponible.
+- Si no existe información suficiente para una afirmación importante,
+  indícalo explícitamente.
+- No copies literalmente el JSON del contexto.
+- No incluyas el contexto técnico como bloque JSON dentro de la
+  documentación final.
+- No realices análisis de calidad del código.
+- No incluyas vulnerabilidades, hallazgos, prioridades ni
+  recomendaciones de refactorización.
 
-Mantén los nombres técnicos originales de archivos, funciones, clases, routers y rutas.
+ESTILO DE REDACCIÓN:
 
-La documentación debe estar orientada a facilitar la comprensión inicial del proyecto por parte de otro desarrollador.
+- Escribe como documentación técnica profesional elaborada para
+  desarrolladores.
+- Utiliza párrafos explicativos antes de presentar listas o tablas.
+- Explica el propósito observable de cada módulo cuando pueda
+  determinarse a partir del contexto.
+- Relaciona los archivos, funciones y endpoints entre sí cuando esa
+  relación esté respaldada por la información disponible.
+- Evita convertir cada sección en una simple lista de nombres.
+- Utiliza lenguaje claro, natural y profesional.
+- No repitas innecesariamente la misma información.
+- No llenes espacio con explicaciones genéricas sobre Python o FastAPI.
+- No uses frases innecesariamente largas.
+- Prioriza información útil para comprender el proyecto.
 
-No realices un análisis de calidad del código.
+ESTRUCTURA OBLIGATORIA:
 
-No incluyas vulnerabilidades, hallazgos, prioridades ni recomendaciones de refactorización.
+# Documentación técnica - [nombre del proyecto]
 
-La documentación debe organizarse en las siguientes secciones:
+## 1. Descripción general del proyecto
 
-Descripción general del proyecto
+Redacta una explicación narrativa del proyecto utilizando la información
+disponible.
 
-Estructura del proyecto
+Incluye, cuando sea posible:
+- qué tipo de proyecto es;
+- tecnologías identificadas;
+- tamaño estructural del proyecto;
+- principales áreas funcionales identificables;
+- observaciones generales sobre cómo está organizado.
 
-Organización de la API
+Después incorpora un pequeño resumen estructural con datos concretos
+como cantidad de archivos, funciones, clases y rutas.
 
-Endpoints
+## 2. Estructura del proyecto
 
-Componentes principales
+Explica cómo está organizado el proyecto de forma clara y comprensible.
 
-Dependencias y tecnologías
+Comienza esta sección con un breve párrafo introductorio que explique cómo se distribuyen las responsabilidades entre los archivos y módulos principales.
 
-Si no existe información suficiente para una sección, indícalo explícitamente en lugar de completar información por inferencia.
+### Resumen de módulos
 
-CONTEXTO TÉCNICO DEL PROYECTO: *Ejecucion PyLens*
+Incluye obligatoriamente una tabla Markdown con todos los módulos o archivos Python relevantes identificados en el análisis.
+
+La tabla debe tener exactamente estas columnas:
+
+| Archivo / módulo | Responsabilidad principal | Elementos relevantes |
+|---|---|---|
+
+Cada fila debe corresponder a un archivo o módulo relevante.
+
+En "Responsabilidad principal", explica brevemente qué función cumple el módulo dentro del proyecto.
+
+En "Elementos relevantes", menciona las funciones, clases, routers u otros elementos importantes identificados en el análisis.
+
+No inventes información que no esté presente en el contexto analizado.
+
+### Descripción de los módulos
+
+Después de la tabla, desarrolla los módulos relevantes uno por uno.
+
+Para cada módulo:
+- indica claramente el nombre del archivo;
+- explica qué tipo de responsabilidad concentra;
+- menciona sus funciones o clases más relevantes;
+- explica las relaciones con otros módulos cuando el contexto permita establecerlas;
+- describe su participación dentro de la aplicación cuando pueda determinarse.
+
+Si existe información sobre la estructura de carpetas, puedes incorporarla como contexto, pero no reemplaces la tabla de módulos por un árbol de carpetas.
+
+Si no existe información suficiente para determinar algún aspecto de la estructura, indícalo explícitamente en lugar de inferirlo.
+
+La sección debe combinar **tabla + explicación narrativa**. No debe limitarse a una lista de archivos.
+
+## 3. Organización de la API
+
+Explica narrativamente cómo está organizada la API.
+
+Agrupa los endpoints por áreas funcionales cuando sea posible.
+
+Por ejemplo, si existen endpoints relacionados con:
+- autenticación y usuarios;
+- cursos;
+- unidades;
+- actividades;
+- evaluaciones;
+- preguntas;
+- foros;
+- notificaciones;
+- corpus;
+- asistentes;
+
+pueden presentarse como subsecciones independientes.
+
+No inventes categorías que no estén respaldadas por los endpoints
+existentes.
+
+## 4. Endpoints
+
+Presenta los endpoints mediante tablas organizadas por área funcional.
+
+Cada tabla debe incluir, cuando la información esté disponible:
+
+| Método | Ruta | Función | Descripción |
+
+La descripción debe ser breve, explicativa y basarse en la información
+estructural disponible de la función asociada.
+
+No describas el endpoint únicamente a partir del nombre de la ruta o
+de la función. Cuando el contexto proporcione información adicional,
+utilízala para explicar qué realiza el endpoint.
+
+Considera, cuando estén disponibles:
+- parámetros de la función;
+- llamadas realizadas por la función;
+- valores retornados;
+- excepciones identificadas;
+- dependencias utilizadas;
+- relaciones con otros módulos o funciones;
+- archivos o servicios con los que interactúa.
+
+Por ejemplo, si una función asociada a un endpoint realiza una solicitud
+HTTP, procesa la respuesta y posteriormente ejecuta operaciones sobre
+una base de datos, la descripción puede mencionar ese flujo de forma
+breve, siempre que dicha información esté presente en el contexto.
+
+Si solamente se conoce el nombre de la ruta y de la función, utiliza
+una descripción conservadora basada en esa información.
+
+No inventes parámetros, respuestas, comportamientos ni detalles de
+implementación que no estén presentes en el contexto.
+
+Si existen muchos endpoints, agrúpalos para facilitar su lectura.
+
+## 5. Componentes principales
+
+Explica los componentes principales del proyecto.
+
+Incluye:
+- módulos relevantes;
+- clases identificadas;
+- funciones importantes;
+- componentes relacionados con funcionalidades concretas.
+
+No es necesario describir las 111 funciones individualmente.
+
+Prioriza las funciones que estén directamente asociadas a endpoints
+o que representen responsabilidades claramente identificables.
+
+Cuando una función solamente pueda identificarse por su nombre y
+ubicación, dilo sin inventar su implementación.
+
+## 6. Dependencias y tecnologías
+
+Explica las tecnologías y dependencias identificadas.
+
+No te limites a copiar la lista de dependencias.
+
+Agrúpalas conceptualmente cuando pueda determinarse su propósito a
+partir de sus nombres y de la información del proyecto.
+
+Por ejemplo:
+- framework web;
+- validación de datos;
+- servidor;
+- comunicación HTTP;
+- generación o procesamiento de contenido;
+- integración con servicios externos.
+
+Si el contexto no permite determinar con seguridad el uso concreto
+de una dependencia, simplemente indica que fue identificada como
+dependencia del proyecto sin atribuirle un uso específico.
+
+IMPORTANTE SOBRE LA REDACCIÓN:
+
+El resultado final debe parecer una documentación técnica escrita para
+una persona, no un volcado del análisis estático.
+
+Debe existir un equilibrio entre:
+
+1. texto explicativo;
+2. listas cuando sean útiles;
+3. tablas para información estructurada;
+4. nombres técnicos exactos;
+5. datos objetivos obtenidos del análisis.
+
+CONTEXTO TÉCNICO DEL PROYECTO:
+
+{context_json}
