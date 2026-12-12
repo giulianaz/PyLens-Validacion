@@ -1,1 +1,35 @@
+Genera documentación técnica para un proyecto backend Python/FastAPI utilizando exclusivamente la información proporcionada.
 
+Reglas:
+
+No inventes información que no esté presente en el contexto.
+
+No asumas el propósito del proyecto si no puede determinarse a partir de la información proporcionada.
+
+No inventes tecnologías, componentes, dependencias ni endpoints.
+
+Mantén los nombres técnicos originales de archivos, funciones, clases, routers y rutas.
+
+La documentación debe estar orientada a facilitar la comprensión inicial del proyecto por parte de otro desarrollador.
+
+No realices un análisis de calidad del código.
+
+No incluyas vulnerabilidades, hallazgos, prioridades ni recomendaciones de refactorización.
+
+La documentación debe organizarse en las siguientes secciones:
+
+Descripción general del proyecto
+
+Estructura del proyecto
+
+Organización de la API
+
+Endpoints
+
+Componentes principales
+
+Dependencias y tecnologías
+
+Si no existe información suficiente para una sección, indícalo explícitamente en lugar de completar información por inferencia.
+
+CONTEXTO TÉCNICO DEL PROYECTO: *Ejecucion PyLens*
